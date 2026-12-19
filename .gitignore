@@ -1,0 +1,8 @@
+.vs/
+*.suo
+*.user
+node_modules/
+.env
+.env.*
+*firebase-adminsdk*.json
+*service-account*.json
