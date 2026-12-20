@@ -1,76 +1,223 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
     <title>ITU Coursebook</title>
+
     <link rel="stylesheet" href="./styles.css">
-    <script src="./app.js" defer></script>
+
+    <script type="module" src="./app.js"></script>
 </head>
+
 <body>
+
+    <!-- WEBSITE HEADER -->
+
     <header>
-        <strong><span class="mark">ITU</span> Coursebook</strong>
+
+        <strong>
+            <span class="mark">ITU</span> Coursebook
+        </strong>
+
         <span>Fall 2026</span>
+
     </header>
 
+
     <main>
-        <p class="label">Information Technology University</p>
-        <h1>My courses</h1>
 
-        <article class="card">
-            <p class="code">CS150</p>
-            <h2>ICT &amp; Artificial Intelligence</h2>
-            <p>Instructor · Sarfraz Raza</p>
-            <button class="toggle"
-                    aria-expanded="false"
-                    aria-controls="details-CS150">
-                Show details
+        <p class="label">
+            Information Technology University
+        </p>
+
+
+        <!-- LOGIN AND REGISTRATION FORM -->
+
+        <form id="authForm" class="card auth-card">
+
+            <h1 id="authTitle">Login</h1>
+
+
+            <!-- Email Address -->
+
+            <label for="email">Email Address</label>
+
+            <input type="email"
+                   id="email"
+                   placeholder="Enter your email"
+                   autocomplete="email"
+                   required>
+
+
+            <!-- Password -->
+
+            <label for="password">Password</label>
+
+            <input type="password"
+                   id="password"
+                   placeholder="Enter your password"
+                   autocomplete="current-password"
+                   required>
+
+
+            <!-- Confirm Password -->
+
+            <div id="confirmGroup" hidden>
+
+                <label for="confirmPassword">
+                    Confirm Password
+                </label>
+
+                <input type="password"
+                       id="confirmPassword"
+                       placeholder="Confirm your password"
+                       autocomplete="new-password"
+                       required
+                       disabled>
+
+            </div>
+
+
+            <!-- Submit Button -->
+
+            <button type="submit" id="submitButton">
+                Login
             </button>
-           
 
 
-            <section id="details-CS150" hidden>
-                <h3>About this course</h3>
+            <!-- Switch Between Login and Registration -->
 
-                <p>
-                    Explore how web applications and AI tools
-                    support everyday tasks.
-                </p>
-
-                <h3>Lab 14</h3>
-
-                <p>
-                    Build a learning management system
-                    for the ITU community.
-                </p>
-            </section>
-        </article>
-        <article class="card programming">
-            <p class="code">CS110</p>
-            <h2> &amp; Programming Fundamental</h2>
-            <p>Instructor · Asim ALi</p>
-            <button class="toggle"
-                    aria-expanded="false"
-                    aria-controls="details-CS101">
-                Show details
+            <button type="button" id="switchMode">
+                Don't have an account? Register
             </button>
 
-            <section id="details-CS101" hidden>
-                <h3>About this course</h3>
 
-                <p>Learn programming fundamentals using C++.</p>
+            <!-- Error and Status Messages -->
 
-                <h3>Lab 14</h3>
+            <p id="message" role="status"></p>
 
-                <p>
-                    Implement a student management system
-                    using file handling.
-                </p>
-            </section>
+        </form>
 
-        </article>
+
+        <!-- DASHBOARD -->
+
+        <div id="dashboard" hidden>
+
+
+            <!-- User Information and Logout -->
+
+            <nav>
+
+                <p id="userEmail"></p>
+
+                <button id="logoutButton" type="button">
+                    Logout
+                </button>
+
+            </nav>
+
+
+            <h1>My courses</h1>
+
+
+            <!-- COURSE 1 - CS150 -->
+
+            <article class="card">
+
+                <p class="code">CS150</p>
+
+                <h2>ICT &amp; Artificial Intelligence</h2>
+
+                <p>Instructor · Sarfraz Raza</p>
+
+
+                <button type="button"
+                        class="toggle"
+                        aria-expanded="false"
+                        aria-controls="details-CS150">
+
+                    Show details
+
+                </button>
+
+
+                <section id="details-CS150" hidden>
+
+                    <h3>About this course</h3>
+
+                    <p>
+                        Explore how web applications and AI tools
+                        support everyday tasks.
+                    </p>
+
+                    <h3>Lab 14</h3>
+
+                    <p>
+                        Build a learning management system
+                        for the ITU community.
+                    </p>
+
+                </section>
+
+            </article>
+
+
+            <!-- COURSE 2 - CS110 -->
+
+            <article class="card programming">
+
+                <p class="code">CS110</p>
+
+                <h2>Programming Fundamentals</h2>
+
+                <p>Instructor · Asim Ali</p>
+
+
+                <button type="button"
+                        class="toggle"
+                        aria-expanded="false"
+                        aria-controls="details-CS110">
+
+                    Show details
+
+                </button>
+
+
+                <section id="details-CS110" hidden>
+
+                    <h3>About this course</h3>
+
+                    <p>
+                        Learn programming fundamentals using C++.
+                    </p>
+
+                    <h3>Lab 14</h3>
+
+                    <p>
+                        Implement a student management system
+                        using file handling.
+                    </p>
+
+                </section>
+
+            </article>
+
+        </div>
+
     </main>
 
-    <footer>Student project for ITU · Sample data · Unofficial</footer>
+
+    <!-- WEBSITE FOOTER -->
+
+    <footer>
+        Student project for ITU · Sample data · Unofficial
+    </footer>
+
 </body>
+
 </html>
