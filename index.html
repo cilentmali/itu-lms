@@ -1,192 +1,1017 @@
 <!doctype html>
 <html lang="en">
+
 <head>
+
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
     <title>ITU Coursebook</title>
+
+    <!-- CSS Files -->
+
     <link rel="stylesheet" href="./styles.css">
+
     <link rel="stylesheet" href="./dashboard.css">
+
+
+    <!-- JavaScript Files -->
+
     <script type="module" src="./app.js"></script>
-    <script type="module" src="./dashboard.js"></script>
+
     <script type="module" src="./firestore.js"></script>
+
+    <script type="module" src="./dashboard.js"></script>
+
 </head>
+
+
 <body>
-    <!-- Your existing app.js controls the login form and dashboard visibility. -->
+
+    <!-- ========================================= -->
+    <!-- 1. LOGIN AND REGISTRATION PAGE            -->
+    <!-- ========================================= -->
+
     <div id="loginPage">
+
         <header>
-            <strong><span class="mark">ITU</span> Coursebook</strong>
+
+            <strong>
+
+                <span class="mark">ITU</span>
+                Coursebook
+
+            </strong>
+
             <span>Fall 2026</span>
+
         </header>
+
+
         <main>
-            <p class="label">Information Technology University</p>
+
+            <p class="label">
+                Information Technology University
+            </p>
+
+
             <form id="authForm" class="card auth-card">
+
                 <h1 id="authTitle">Login</h1>
-                <label for="email">Email Address</label>
-                <input type="email" id="email" placeholder="Enter your email" autocomplete="email" required>
-                <label for="password">Password</label>
-                <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+
+
+                <!-- Email Address -->
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input type="email"
+                       id="email"
+                       placeholder="Enter your email"
+                       autocomplete="email"
+                       required>
+
+
+                <!-- Password -->
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input type="password"
+                       id="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password"
+                       required>
+
+
+                <!-- Confirm Password -->
+
                 <div id="confirmGroup" hidden>
-                    <label for="confirmPassword">Confirm Password</label>
-                    <input type="password" id="confirmPassword" placeholder="Confirm your password"
-                           autocomplete="new-password" required disabled>
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input type="password"
+                           id="confirmPassword"
+                           placeholder="Confirm your password"
+                           autocomplete="new-password"
+                           required
+                           disabled>
+
                 </div>
-                <button type="submit" id="submitButton">Login</button>
-                <button type="button" id="switchMode">Don't have an account? Register</button>
+
+
+                <!-- Login or Register Button -->
+
+                <button type="submit" id="submitButton">
+
+                    Login
+
+                </button>
+
+
+                <!-- Switch Between Login and Registration -->
+
+                <button type="button" id="switchMode">
+
+                    Don't have an account? Register
+
+                </button>
+
+
+                <!-- Authentication Messages -->
+
                 <p id="message" role="status"></p>
+
             </form>
+
         </main>
-        <footer>Student project for ITU · Sample data · Unofficial</footer>
+
+
+        <footer>
+
+            Student project for ITU · Sample data · Unofficial
+
+        </footer>
+
     </div>
 
-    <!-- Small reusable line icons. Each <use> below selects a symbol by ID. -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-        <symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-2v15q5-1 10 2 5-3 10-2V4Q16 3 12 6v15"/></symbol>
-        <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
-        <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16q0 2 2 2h12q2 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
-        <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></symbol>
-        <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1q0-6 8-6t8 6v1"/></symbol>
-        <symbol id="exit" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m6-13 5 5-5 5m5-5H9"/></symbol>
-        <symbol id="bell" viewBox="0 0 24 24"><path d="M5 10c0-10 14-10 14 0 0 4 2 5 2 7H3c0-2 2-3 2-7ZM10 20q2 3 4 0"/></symbol>
-        <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
-        <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
-        <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-        <symbol id="done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
-        <symbol id="announce" viewBox="0 0 24 24"><path d="M3 9h5l12-5v15L8 14H3zM8 9v5l2 6H6l-2-6M22 10v3"/></symbol>
-        <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
-        <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+
+
+    <!-- ========================================= -->
+    <!-- 2. REUSABLE DASHBOARD ICONS               -->
+    <!-- ========================================= -->
+
+    <svg width="0"
+         height="0"
+         style="position:absolute"
+         aria-hidden="true"
+         xmlns="http://www.w3.org/2000/svg">
+
+
+        <!-- Book Icon -->
+
+        <symbol id="book" viewBox="0 0 24 24">
+
+            <path d="M12 6q-4-3-10-2v15q5-1 10 2 5-3 10-2V4Q16 3 12 6v15" />
+
+        </symbol>
+
+
+        <!-- Dashboard Icon -->
+
+        <symbol id="grid" viewBox="0 0 24 24">
+
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+
+        </symbol>
+
+
+        <!-- Assignment Icon -->
+
+        <symbol id="file" viewBox="0 0 24 24">
+
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6" />
+
+        </symbol>
+
+
+        <!-- Calendar Icon -->
+
+        <symbol id="cal" viewBox="0 0 24 24">
+
+            <rect x="3" y="5" width="18" height="16" rx="3" />
+
+            <path d="M8 3v4m8-4v4M3 10h18M8 14h2M14 14h2M8 17h2" />
+
+        </symbol>
+
+
+        <!-- Profile Icon -->
+
+        <symbol id="user" viewBox="0 0 24 24">
+
+            <circle cx="12" cy="8" r="4" />
+
+            <path d="M4 21v-1q0-6 8-6t8 6v1" />
+
+        </symbol>
+
+
+        <!-- Logout Icon -->
+
+        <symbol id="exit" viewBox="0 0 24 24">
+
+            <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m6-13 5 5-5 5m5-5H9" />
+
+        </symbol>
+
+
+        <!-- Notification Icon -->
+
+        <symbol id="bell" viewBox="0 0 24 24">
+
+            <path d="M5 10c0-10 14-10 14 0 0 4 2 5 2 7H3c0-2 2-3 2-7ZM10 20q2 3 4 0" />
+
+        </symbol>
+
+
+        <!-- Arrow Icon -->
+
+        <symbol id="arrow" viewBox="0 0 24 24">
+
+            <path d="M4 12h16M13 5l7 7-7 7" />
+
+        </symbol>
+
+
+        <!-- Next Icon -->
+
+        <symbol id="next" viewBox="0 0 24 24">
+
+            <path d="m9 6 6 6-6 6" />
+
+        </symbol>
+
+
+        <!-- Clock Icon -->
+
+        <symbol id="time" viewBox="0 0 24 24">
+
+            <circle cx="12" cy="12" r="9" />
+
+            <path d="M12 7v5l3 2" />
+
+        </symbol>
+
+
+        <!-- Completed Icon -->
+
+        <symbol id="done" viewBox="0 0 24 24">
+
+            <circle cx="12" cy="12" r="9" />
+
+            <path d="m8 12 3 3 5-6" />
+
+        </symbol>
+
+
+        <!-- Announcement Icon -->
+
+        <symbol id="announce" viewBox="0 0 24 24">
+
+            <path d="M3 9h5l12-5v15L8 14H3zM8 9v5l2 6H6l-2-6M22 10v3" />
+
+        </symbol>
+
+
+        <!-- Close Icon -->
+
+        <symbol id="close" viewBox="0 0 24 24">
+
+            <path d="m6 6 12 12M6 18 18 6" />
+
+        </symbol>
+
+
+        <!-- Mobile Menu Icon -->
+
+        <symbol id="menu" viewBox="0 0 24 24">
+
+            <path d="M4 6h16M4 12h16M4 18h16" />
+
+        </symbol>
+
     </svg>
 
-    <!-- 1. The dashboard is hidden until the existing login code signs you in. -->
+
+
+    <!-- ========================================= -->
+    <!-- 3. STUDENT DASHBOARD                      -->
+    <!-- ========================================= -->
+
     <div id="dashboard" hidden>
-        <button type="button" id="shade" hidden aria-label="Close menu"></button>
+
+
+        <!-- Mobile Menu Background -->
+
+        <button type="button"
+                id="shade"
+                hidden
+                aria-label="Close menu">
+        </button>
+
+
+
+        <!-- ===================================== -->
+        <!-- 4. SIDEBAR                            -->
+        <!-- ===================================== -->
+
         <aside id="sidebar">
+
+
+            <!-- Website Logo -->
+
             <div class="brand">
-                <svg viewBox="0 0 42 40" width="39" height="39" aria-hidden="true">
-                    <path fill="#4454da" d="M2 6q9 0 17 6v24Q11 30 2 30z"/>
-                    <path fill="#2639b5" d="M40 6q-9 0-17 6v24q8-6 17-6z"/>
-                    <path fill="#f6a633" d="M9 0q8 1 12 6 4-5 12-6v4q-7 1-12 6Q16 5 9 4z"/>
+
+                <svg viewBox="0 0 42 40"
+                     width="39"
+                     height="39"
+                     aria-hidden="true">
+
+                    <path fill="#4454da"
+                          d="M2 6q9 0 17 6v24Q11 30 2 30z" />
+
+                    <path fill="#2639b5"
+                          d="M40 6q-9 0-17 6v24q8-6 17-6z" />
+
+                    <path fill="#f6a633"
+                          d="M9 0q8 1 12 6 4-5 12-6v4q-7 1-12 6Q16 5 9 4z" />
+
                 </svg>
+
                 <span>Coursebook</span>
-                <button class="iconBtn mobile" id="closeMenu" aria-label="Close menu"><svg><use href="#close"/></svg></button>
+
+
+                <button class="iconBtn mobile"
+                        id="closeMenu"
+                        aria-label="Close menu">
+
+                    <svg>
+                        <use href="#close"></use>
+                    </svg>
+
+                </button>
+
             </div>
+
+
             <p class="smallLabel">Workspace</p>
-            <nav aria-label="Student navigation" class="menu">
-                <button data-page="overview" aria-current="page"><svg><use href="#grid"/></svg>Dashboard</button>
-                <button data-page="courses"><svg><use href="#book"/></svg>My courses</button>
-                <button data-page="assignments"><svg><use href="#file"/></svg>Assignments <span id="badge"></span></button>
-                <button data-page="calendar"><svg><use href="#cal"/></svg>Calendar</button>
-                <button data-page="profile"><svg><use href="#user"/></svg>Profile</button>
+
+
+
+            <!-- ================================= -->
+            <!-- 5. NAVIGATION BUTTONS             -->
+            <!-- ================================= -->
+
+            <nav aria-label="Student navigation"
+                 class="menu">
+
+
+                <!-- Dashboard -->
+
+                <button data-page="overview"
+                        aria-current="page">
+
+                    <svg>
+                        <use href="#grid"></use>
+                    </svg>
+
+                    Dashboard
+
+                </button>
+
+
+                <!-- My Courses -->
+
+                <button data-page="courses">
+
+                    <svg>
+                        <use href="#book"></use>
+                    </svg>
+
+                    My courses
+
+                </button>
+
+
+                <!-- Assignments -->
+
+                <button data-page="assignments">
+
+                    <svg>
+                        <use href="#file"></use>
+                    </svg>
+
+                    Assignments
+
+                    <span id="badge"></span>
+
+                </button>
+
+
+                <!-- Calendar -->
+
+                <button data-page="calendar">
+
+                    <svg>
+                        <use href="#cal"></use>
+                    </svg>
+
+                    Calendar
+
+                </button>
+
+
+                <!-- Profile -->
+
+                <button data-page="profile">
+
+                    <svg>
+                        <use href="#user"></use>
+                    </svg>
+
+                    Profile
+
+                </button>
+
             </nav>
-            <div class="quickCourses">
-                <p class="smallLabel">Course shortcuts</p>
-                <button data-course="CS150"><i class="dot"></i>ICT &amp; AI</button>
-                <button data-course="CS110"><i class="dot mint"></i>Programming</button>
+
+
+
+            <!-- ================================= -->
+            <!-- 6. DYNAMIC COURSE SHORTCUTS       -->
+            <!-- ================================= -->
+
+            <div class="quickCourses"
+                 id="courseShortcuts"
+                 hidden>
+
+                <p class="smallLabel">
+
+                    Course shortcuts
+
+                </p>
+
+
+                <!-- JavaScript inserts enrolled courses here -->
+
+                <div id="shortcutList"></div>
+
             </div>
+
+
+
+            <!-- ================================= -->
+            <!-- 7. LOGOUT SECTION                 -->
+            <!-- ================================= -->
+
             <div class="sidebarBottom">
-                <div class="school">ITU Lahore <span>Student portal</span></div>
-                <button type="button" id="logoutButton"><svg><use href="#exit"/></svg>Logout</button>
-            </div>
-        </aside>
 
-        <!-- 2. The main workspace. Buttons in the sidebar switch the visible sections. -->
-        <main class="workspace">
-            <div class="topbar">
-                <button class="iconBtn mobile" id="openMenu" aria-expanded="false" aria-controls="sidebar" aria-label="Open menu"><svg><use href="#menu"/></svg></button>
-                <h1 id="pageTitle">Dashboard</h1>
-                <span class="term"><svg><use href="#cal"/></svg>Fall 2026</span>
-                <button id="bellButton" class="iconBtn" aria-label="View announcements"><svg><use href="#bell"/></svg></button>
-                <button class="avatar" id="avatar" data-page="profile" aria-label="My profile">S</button>
-            </div>
-            <div class="content">
-                <section class="welcome" id="welcome">
-                    <div class="welcomeText">
-                        <p id="today"></p>
-                        <h2>Welcome back<span id="firstName"></span>!</h2>
-                        <div class="stats">
-                            <span><svg><use href="#book"/></svg><strong id="totalCourses">2</strong> Courses</span>
-                            <span><svg><use href="#time"/></svg><strong id="pending">3</strong> Pending</span>
-                            <span><svg><use href="#done"/></svg><strong id="completed">2</strong> Completed</span>
-                        </div>
-                    </div>
-                </section>
+                <div class="school">
 
-                <!-- 3. The two-column overview contains courses and upcoming deadlines. -->
-                <div class="overviewGrid" id="overviewGrid">
-                    <section id="coursePanel">
-                        <div class="sectionHeading">
-                            <h2>My courses</h2>
-                            <button class="textBtn" data-page="courses">View all <svg><use href="#arrow"/></svg></button>
-                        </div>
-                        <div class="courseGrid">
-                            <button class="courseTile" data-course="CS150">
-                                <span class="cover ai"><span>CS150</span></span>
-                                <span class="courseInfo">
-                                    <strong>ICT &amp; Artificial Intelligence</strong>
-                                    <span>Sarfraz Raza</span>
-                                    <span class="barLabel">Assignments <b id="count-CS150"></b></span>
-                                    <progress id="bar-CS150" aria-label="CS150 assignments completed"></progress>
-                                </span>
-                            </button>
-                            <button class="courseTile" data-course="CS110">
-                                <span class="cover cpp"><span>CS110</span></span>
-                                <span class="courseInfo">
-                                    <strong>Programming Fundamentals</strong>
-                                    <span>Asim Ali</span>
-                                    <span class="barLabel">Assignments <b id="count-CS110"></b></span>
-                                    <progress id="bar-CS110" aria-label="CS110 assignments completed"></progress>
-                                </span>
-                            </button>
-                        </div>
-                    </section>
+                    ITU Lahore
 
-                    <section id="deadlinePanel">
-                        <div class="sectionHeading">
-                            <h2>Upcoming deadlines</h2>
-                            <button class="textBtn" data-page="assignments">View all <svg><use href="#arrow"/></svg></button>
-                        </div>
-                        <div class="panel rows" id="deadlines"></div>
-                    </section>
+                    <span>Student portal</span>
+
                 </div>
 
-                <section id="newsPanel">
-                    <div class="sectionHeading"><h2>Announcements</h2></div>
-                    <div class="panel rows" id="news"></div>
-                </section>
-                <section id="workPanel" hidden>
-                    <div class="sectionHeading">
-                        <h2>Coursework</h2>
-                        <select id="filter" aria-label="Filter by status">
-                            <option value="all">All assignments</option>
-                            <option value="pending">Pending</option>
-                            <option value="done">Completed</option>
-                        </select>
+
+                <button type="button"
+                        id="logoutButton">
+
+                    <svg>
+                        <use href="#exit"></use>
+                    </svg>
+
+                    Logout
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- ===================================== -->
+        <!-- 8. MAIN DASHBOARD WORKSPACE           -->
+        <!-- ===================================== -->
+
+        <main class="workspace">
+
+
+            <!-- Top Navigation Bar -->
+
+            <div class="topbar">
+
+
+                <!-- Mobile Menu Button -->
+
+                <button class="iconBtn mobile"
+                        id="openMenu"
+                        aria-expanded="false"
+                        aria-controls="sidebar"
+                        aria-label="Open menu">
+
+                    <svg>
+                        <use href="#menu"></use>
+                    </svg>
+
+                </button>
+
+
+                <!-- Current Page Title -->
+
+                <h1 id="pageTitle">
+
+                    Dashboard
+
+                </h1>
+
+
+                <!-- Semester -->
+
+                <span class="term">
+
+                    <svg>
+                        <use href="#cal"></use>
+                    </svg>
+
+                    Fall 2026
+
+                </span>
+
+
+                <!-- Notifications -->
+
+                <button id="bellButton"
+                        class="iconBtn"
+                        aria-label="View announcements">
+
+                    <svg>
+                        <use href="#bell"></use>
+                    </svg>
+
+                </button>
+
+
+                <!-- Student Avatar -->
+
+                <button class="avatar"
+                        id="avatar"
+                        data-page="profile"
+                        aria-label="My profile">
+
+                    S
+
+                </button>
+
+            </div>
+
+
+
+            <!-- ================================= -->
+            <!-- 9. DASHBOARD CONTENT              -->
+            <!-- ================================= -->
+
+            <div class="content">
+
+
+
+                <!-- ============================= -->
+                <!-- 10. WELCOME BANNER            -->
+                <!-- ============================= -->
+
+                <section class="welcome"
+                         id="welcome">
+
+                    <div class="welcomeText">
+
+
+                        <!-- Current Date -->
+
+                        <p id="today"></p>
+
+
+                        <!-- Student Name -->
+
+                        <h2>
+
+                            Welcome back<span id="firstName"></span>!
+
+                        </h2>
+
+
+
+                        <!-- Dashboard Statistics -->
+
+                        <div class="stats">
+
+
+                            <!-- Total Enrolled Courses -->
+
+                            <span>
+
+                                <svg>
+                                    <use href="#book"></use>
+                                </svg>
+
+                                <strong id="totalCourses">0</strong>
+
+                                Courses
+
+                            </span>
+
+
+                            <!-- Pending Assignments -->
+
+                            <span>
+
+                                <svg>
+                                    <use href="#time"></use>
+                                </svg>
+
+                                <strong id="pending">0</strong>
+
+                                Pending
+
+                            </span>
+
+
+                            <!-- Completed Assignments -->
+
+                            <span>
+
+                                <svg>
+                                    <use href="#done"></use>
+                                </svg>
+
+                                <strong id="completed">0</strong>
+
+                                Completed
+
+                            </span>
+
+                        </div>
+
                     </div>
-                    <div id="workList" class="panel rows"></div>
-                    <section class="panel profileBox" id="profilePanel" hidden>
 
-                        <h2>Student profile</h2>
+                </section>
 
-                        <p id="userEmail"></p>
 
-                        <p id="profileStatus" role="status"></p>
 
-                        <p>
-                            Information Technology University · Fall 2026
+                <!-- ============================= -->
+                <!-- 11. DASHBOARD OVERVIEW GRID   -->
+                <!-- ============================= -->
+
+                <div class="overviewGrid"
+                     id="overviewGrid">
+
+
+
+                    <!-- ========================= -->
+                    <!-- 12. ENROLLED COURSES      -->
+                    <!-- ========================= -->
+
+                    <section id="coursePanel">
+
+
+                        <div class="sectionHeading">
+
+                            <h2>My courses</h2>
+
+
+                            <button class="textBtn"
+                                    data-page="courses">
+
+                                View all
+
+                                <svg>
+                                    <use href="#arrow"></use>
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+
+
+                        <!-- Course Loading and Error Messages -->
+
+                        <p id="courseStatus"
+                           class="empty"
+                           role="status">
+
+                            Loading your courses...
+
                         </p>
 
+
+
+                        <!-- Firestore Course Cards Appear Here -->
+
+                        <div class="courseGrid"
+                             id="courseGrid">
+
+                        </div>
+
+
+
+                        <!-- ===================== -->
+                        <!-- 13. COURSE TEMPLATE   -->
+                        <!-- ===================== -->
+
+                        <template id="courseTemplate">
+
+
+                            <button type="button"
+                                    class="courseTile">
+
+
+                                <!-- Course Cover -->
+
+                                <span class="cover">
+
+                                    <span class="courseCode"></span>
+
+                                </span>
+
+
+                                <!-- Course Information -->
+
+                                <span class="courseInfo">
+
+
+                                    <!-- Course Name -->
+
+                                    <strong class="courseName">
+
+                                    </strong>
+
+
+                                    <!-- Instructor Name -->
+
+                                    <span class="instructor">
+
+                                    </span>
+
+
+                                    <!-- Assignment Progress -->
+
+                                    <span class="barLabel">
+
+                                        Assignments
+
+                                        <b></b>
+
+                                    </span>
+
+
+                                    <!-- Progress Bar -->
+
+                                    <progress></progress>
+
+
+                                </span>
+
+                            </button>
+
+                        </template>
+
+
                     </section>
-                <p class="disclaimer">Student project for ITU · Sample coursework · Unofficial</p>
+
+
+
+                    <!-- ========================= -->
+                    <!-- 14. UPCOMING DEADLINES    -->
+                    <!-- ========================= -->
+
+                    <section id="deadlinePanel">
+
+
+                        <div class="sectionHeading">
+
+                            <h2>Upcoming deadlines</h2>
+
+
+                            <button class="textBtn"
+                                    data-page="assignments">
+
+                                View all
+
+                                <svg>
+                                    <use href="#arrow"></use>
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- JavaScript inserts deadlines here -->
+
+                        <div class="panel rows"
+                             id="deadlines">
+
+                        </div>
+
+
+                    </section>
+
+
+                </div>
+
+
+
+                <!-- ============================= -->
+                <!-- 15. ANNOUNCEMENTS             -->
+                <!-- ============================= -->
+
+                <section id="newsPanel">
+
+
+                    <div class="sectionHeading">
+
+                        <h2>Announcements</h2>
+
+                    </div>
+
+
+                    <!-- JavaScript inserts announcements here -->
+
+                    <div class="panel rows"
+                         id="news">
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- ============================= -->
+                <!-- 16. ASSIGNMENTS AND CALENDAR  -->
+                <!-- ============================= -->
+
+                <section id="workPanel" hidden>
+
+
+                    <div class="sectionHeading">
+
+
+                        <h2>Coursework</h2>
+
+
+                        <!-- Assignment Filter -->
+
+                        <select id="filter"
+                                aria-label="Filter by status">
+
+
+                            <option value="all">
+
+                                All assignments
+
+                            </option>
+
+
+                            <option value="pending">
+
+                                Pending
+
+                            </option>
+
+
+                            <option value="done">
+
+                                Completed
+
+                            </option>
+
+
+                        </select>
+
+
+                    </div>
+
+
+                    <!-- JavaScript inserts assignments here -->
+
+                    <div id="workList"
+                         class="panel rows">
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- ============================= -->
+                <!-- 17. STUDENT PROFILE           -->
+                <!-- ============================= -->
+
+                <section class="panel profileBox"
+                         id="profilePanel"
+                         hidden>
+
+
+                    <h2>Student profile</h2>
+
+
+                    <!-- Email retrieved from Firebase Authentication -->
+
+                    <p id="userEmail"></p>
+
+
+                    <!-- Account role retrieved from Firestore -->
+
+                    <p id="profileStatus"
+                       role="status">
+
+                    </p>
+
+
+                    <p>
+
+                        Information Technology University · Fall 2026
+
+                    </p>
+
+
+                </section>
+
+
+
+                <!-- ============================= -->
+                <!-- 18. DASHBOARD FOOTER          -->
+                <!-- ============================= -->
+
+                <p class="disclaimer">
+
+                    Student project for ITU · Sample assignments and notices · Unofficial
+
+                </p>
+
+
             </div>
+
         </main>
 
-        <!-- 4. Course and assignment details open in a native dialog. -->
-        <dialog id="detailsDialog" aria-labelledby="detailTitle">
-            <button class="iconBtn" id="closeDialog" aria-label="Close details"><svg><use href="#close"/></svg></button>
-            <p class="smallLabel" id="detailCode"></p>
+
+
+        <!-- ===================================== -->
+        <!-- 19. COURSE AND ASSIGNMENT DETAILS     -->
+        <!-- ===================================== -->
+
+        <dialog id="detailsDialog"
+                aria-labelledby="detailTitle">
+
+
+            <!-- Close Button -->
+
+            <button class="iconBtn"
+                    id="closeDialog"
+                    aria-label="Close details">
+
+                <svg>
+                    <use href="#close"></use>
+                </svg>
+
+            </button>
+
+
+            <!-- Course Code -->
+
+            <p class="smallLabel"
+               id="detailCode">
+
+            </p>
+
+
+            <!-- Course or Assignment Title -->
+
             <h2 id="detailTitle"></h2>
+
+
+            <!-- Description -->
+
             <p id="detailText"></p>
+
+
+            <!-- Assignment Buttons and Actions -->
+
             <div id="detailActions"></div>
+
+
         </dialog>
+
+
     </div>
+
 </body>
+
 </html>
