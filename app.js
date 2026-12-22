@@ -341,4 +341,4 @@ async function connectFirebase() {
 }
 
 
-connectFirebase();
+connectFirebase();//opens firebase
