@@ -1,0 +1,276 @@
+/* Assignment submission popup */
+
+#dashboard #detailsDialog:has(.sf-panel) {
+    width: min(94%, 640px);
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: white;
+    color: var(--navy);
+    overflow-wrap: anywhere;
+}
+
+#dashboard #detailsDialog #detailTitle {
+    margin: 7px 24px 10px 0;
+}
+
+#dashboard #detailsDialog #detailText {
+    margin-bottom: 16px;
+}
+
+/* Submission panel */
+
+#dashboard .sf-panel {
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+}
+
+    #dashboard .sf-panel h3 {
+        font-size: 1.05rem;
+        letter-spacing: -.02em;
+    }
+
+#dashboard .sf-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+}
+
+#dashboard .sf-heading {
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+/* Buttons */
+
+#dashboard .sf-link,
+#dashboard .sf-pick {
+    color: #3443ba;
+    font-size: .84rem;
+    font-weight: 650;
+    padding: 6px 3px;
+}
+
+    #dashboard .sf-link:hover,
+    #dashboard .sf-pick:hover {
+        text-decoration: underline;
+    }
+
+#dashboard .sf-pick {
+    padding: 9px 14px;
+    border: 1px solid #c4cbf5;
+    background: white;
+    border-radius: 9px;
+}
+
+/* Drag and drop area */
+
+#dashboard .sf-drop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 5px 10px;
+    padding: 19px 12px;
+    border: 1.5px dashed #9da9e8;
+    background: #f4f6ff;
+    color: var(--sub);
+    border-radius: 12px;
+    font-size: .85rem;
+}
+
+    #dashboard .sf-drop.over {
+        background: #e6ebff;
+        border-color: var(--blue);
+    }
+
+/* File information */
+
+#dashboard .sf-hint,
+#dashboard .sf-date,
+#dashboard .sf-formats,
+#dashboard .sf-muted {
+    display: block;
+    font-size: .8rem;
+    color: var(--sub);
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+    #dashboard .sf-formats summary {
+        color: var(--blue);
+        font-weight: 550;
+        cursor: pointer;
+    }
+
+#dashboard .sf-note {
+    margin: 8px 0;
+    color: #84500e;
+    font-size: .84rem;
+}
+
+/* Submit button */
+
+#dashboard .sf-submit {
+    margin: 6px 0 2px;
+    width: 100%;
+    text-align: center;
+}
+
+    #dashboard .sf-submit:disabled {
+        background: #e2e7f5;
+        opacity: 1;
+        color: #546181;
+        cursor: default;
+    }
+
+/* Selected file queue */
+
+#dashboard .sf-queue .sf-line {
+    border-bottom: 1px solid #e3e7f5;
+    padding: 5px 0;
+}
+
+#dashboard .sf-name,
+#dashboard .sf-who {
+    overflow-wrap: anywhere;
+    min-width: 0;
+    flex: 1 1 140px;
+    font-size: .88rem;
+}
+
+    #dashboard .sf-name strong,
+    #dashboard .sf-name small {
+        display: block;
+    }
+
+    #dashboard .sf-name small {
+        color: var(--sub);
+    }
+
+/* Submitted assignment card */
+
+#dashboard .sf-receipt {
+    background: #f8faff;
+    border: 1px solid #dde4f4;
+    padding: 14px;
+    border-radius: 12px;
+    margin: 10px 0 13px;
+    color: var(--navy);
+}
+
+/* On-time submission badge */
+
+#dashboard .sf-chip {
+    color: #096957;
+    background: #def5ed;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: .75rem;
+    font-weight: 650;
+}
+
+    /* Late submission badge */
+
+    #dashboard .sf-chip.late {
+        color: #864510;
+        background: #ffead7;
+    }
+
+/* Individual submitted file */
+
+#dashboard .sf-file {
+    border-top: 1px solid #dce3f0;
+    padding: 9px 0 2px;
+    margin-top: 7px;
+}
+
+/* Upload feedback */
+
+#dashboard .sf-message:not(:empty) {
+    font-size: .85rem;
+    color: var(--sub);
+    margin: 8px 0;
+}
+
+/* Source code preview */
+
+#dashboard .sf-code {
+    tab-size: 4;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 10px 0 0;
+    padding: 12px;
+    max-height: 35vh;
+    overflow: auto;
+    background: #162342;
+    color: #edf1ff;
+    border-radius: 9px;
+    font: .82rem/1.55 Consolas, monospace;
+}
+
+/* Image preview */
+
+#dashboard .sf-image {
+    display: block;
+    max-width: 100%;
+    max-height: 45vh;
+    margin: 9px auto 0;
+}
+
+/* Personal assignment progress */
+
+#dashboard .sf-personal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 12px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+    #dashboard .sf-personal .primary {
+        padding: 9px 11px;
+        color: var(--blue);
+        background: #edf0ff;
+        font-size: .85rem;
+    }
+
+    #dashboard .sf-personal .sf-hint {
+        flex: 1 1 200px;
+        margin: 0;
+    }
+
+    #dashboard .sf-personal p:empty {
+        display: none;
+    }
+
+/* Back button */
+
+#dashboard .sf-back {
+    margin-top: 14px;
+    padding: 5px 0;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+    #dashboard #detailsDialog:has(.sf-panel) {
+        padding: 21px 16px;
+    }
+
+    #dashboard .sf-file .sf-name {
+        flex-basis: 100%;
+    }
+
+    #dashboard .sf-line {
+        gap: 4px 9px;
+    }
+
+    #dashboard .sf-receipt {
+        padding: 11px;
+    }
+}
